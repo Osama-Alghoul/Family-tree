@@ -517,7 +517,7 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
 
     const newNode: TreeNode = {
       id: newId,
-      name: "New Member",
+      name: "عضو جديد",
       type: parent.type === "root" ? "branch" : "leaf",
       x: newX,
       y: newY,
@@ -1059,7 +1059,7 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
 
       {/* Node controls - Made responsive for mobile */}
       {selectedNode && (
-        <div className="absolute top-2 left-2 md:top-4 md:left-4 z-10 flex flex-col md:flex-row gap-2 bg-card p-2 md:p-3 rounded-lg border shadow-lg max-w-[calc(100vw-6rem)]">
+        <div className="absolute top-2 left-2 md:top-4 md:left-4 z-10 flex flex-col md:flex-row gap-2 bg-card p-2 md:p-3 rounded-lg border shadow-lg max-w-[calc(100vw-6rem)] no-print">
           <Button
             size="sm"
             onClick={() => addChildNode(selectedNode)}
@@ -1067,7 +1067,7 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
             className="h-10 md:h-9 text-sm"
           >
             <Plus className="h-4 w-4 mr-1" />
-            {"Add"}
+            {"اضافة"}
           </Button>
           {selectedNode !== treeData.rootId && (
             <Button
@@ -1077,7 +1077,7 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
               className="h-10 md:h-9 text-sm"
             >
               <Trash2 className="h-4 w-4 mr-1" />
-              {"Delete"}
+              {"حذف"}
             </Button>
           )}
           <Button
@@ -1087,7 +1087,7 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
             className="h-10 md:h-9 text-sm"
           >
             <Edit className="h-4 w-4 mr-1" />
-            {"Edit"}
+            {"تعديل"}
           </Button>
         </div>
       )}
@@ -1101,7 +1101,7 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
             className="h-10 md:h-9 text-sm"
           >
             <Edit className="h-4 w-4 mr-1" />
-            {"Edit"}
+            {"تعديل"}
           </Button>
           <Button
             size="sm"
@@ -1110,7 +1110,7 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
             className="h-10 md:h-9 text-sm"
           >
             <Trash2 className="h-4 w-4 mr-1" />
-            {"Delete"}
+            {"حذف"}
           </Button>
         </div>
       )}
@@ -1128,7 +1128,7 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
               onKeyDown={(e) => {
                 if (e.key === "Escape") setEditingNode(null)
               }}
-              placeholder="Enter names (one per line)"
+              placeholder="أدخل الاسم او الأسماء"
               autoFocus
               className="w-full mb-3 md:mb-4 p-3 border rounded-md min-h-[120px] resize-y text-base"
               rows={4}
@@ -1141,17 +1141,17 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
                 if (e.key === "Enter") saveEdit()
                 if (e.key === "Escape") setEditingNode(null)
               }}
-              placeholder="Enter name"
+              placeholder="أدخل الاسم"
               autoFocus
               className="mb-3 md:mb-4 h-12 text-base"
             />
           )}
           <div className="flex gap-2">
             <Button onClick={saveEdit} size="sm" className="flex-1 h-10">
-              {"Save"}
+              {"حفظ"}
             </Button>
             <Button onClick={() => setEditingNode(null)} size="sm" variant="outline" className="flex-1 h-10">
-              {"Cancel"}
+              {"الغاء"}
             </Button>
           </div>
         </div>
@@ -1163,20 +1163,20 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
           <div className="space-y-4">
             <div>
               <Label htmlFor="text" className="text-sm mb-2 block">
-                {"Text"}
+                {"النص"}
               </Label>
               <textarea
                 id="text"
                 value={textBoxForm.text}
                 onChange={(e) => setTextBoxForm({ ...textBoxForm, text: e.target.value })}
-                placeholder="Enter text"
+                placeholder="أدخل النص"
                 className="w-full p-3 border rounded-md min-h-[80px] resize-y text-base"
                 rows={3}
               />
             </div>
             <div>
               <Label htmlFor="shape" className="text-sm mb-2 block">
-                {"Shape"}
+                {"الشكل"}
               </Label>
               <select
                 id="shape"
@@ -1184,14 +1184,14 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
                 onChange={(e) => setTextBoxForm({ ...textBoxForm, shape: e.target.value as "square" | "oval" })}
                 className="w-full p-3 border rounded-md text-base h-12"
               >
-                <option value="oval">{"Oval"}</option>
-                <option value="square">{"Square"}</option>
+                <option value="oval">{"بيضاوي"}</option>
+                <option value="square">{"مربع"}</option>
               </select>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label htmlFor="bgColor" className="text-sm mb-2 block">
-                  {"Background"}
+                  {"الخلفية"}
                 </Label>
                 <input
                   id="bgColor"
@@ -1203,7 +1203,7 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
               </div>
               <div>
                 <Label htmlFor="textColor" className="text-sm mb-2 block">
-                  {"Text Color"}
+                  {"لون الخط"}
                 </Label>
                 <input
                   id="textColor"
@@ -1217,10 +1217,10 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
           </div>
           <div className="flex gap-2 mt-4">
             <Button onClick={addTextBox} size="sm" className="flex-1 h-10">
-              {"Add"}
+              {"اضافة"}
             </Button>
             <Button onClick={() => setShowTextBoxDialog(false)} size="sm" variant="outline" className="flex-1 h-10">
-              {"Cancel"}
+              {"الغاء"}
             </Button>
           </div>
         </div>
@@ -1232,20 +1232,20 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
           <div className="space-y-4">
             <div>
               <Label htmlFor="edit-text" className="text-sm mb-2 block">
-                {"Text"}
+                {"النص"}
               </Label>
               <textarea
                 id="edit-text"
                 value={textBoxForm.text}
                 onChange={(e) => setTextBoxForm({ ...textBoxForm, text: e.target.value })}
-                placeholder="Enter text"
+                placeholder="أدخل النص"
                 className="w-full p-3 border rounded-md min-h-[80px] resize-y text-base"
                 rows={3}
               />
             </div>
             <div>
               <Label htmlFor="edit-shape" className="text-sm mb-2 block">
-                {"Shape"}
+                {"الشكل"}
               </Label>
               <select
                 id="edit-shape"
@@ -1253,14 +1253,14 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
                 onChange={(e) => setTextBoxForm({ ...textBoxForm, shape: e.target.value as "square" | "oval" })}
                 className="w-full p-3 border rounded-md text-base h-12"
               >
-                <option value="oval">{"Oval"}</option>
-                <option value="square">{"Square"}</option>
+                <option value="oval">{"بيضاوي"}</option>
+                <option value="square">{"مربع"}</option>
               </select>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label htmlFor="edit-bgColor" className="text-sm mb-2 block">
-                  {"Background"}
+                  {"الخلفية"}
                 </Label>
                 <input
                   id="edit-bgColor"
@@ -1272,7 +1272,7 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
               </div>
               <div>
                 <Label htmlFor="edit-textColor" className="text-sm mb-2 block">
-                  {"Text Color"}
+                  {"لون الخط"}
                 </Label>
                 <input
                   id="edit-textColor"
@@ -1286,10 +1286,10 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
           </div>
           <div className="flex gap-2 mt-4">
             <Button onClick={saveTextBoxEdit} size="sm" className="flex-1 h-10">
-              {"Save"}
+              {"حفظ"}
             </Button>
             <Button onClick={() => setEditingTextBox(null)} size="sm" variant="outline" className="flex-1 h-10">
-              {"Cancel"}
+              {"الغاء"}
             </Button>
           </div>
         </div>
@@ -1318,12 +1318,11 @@ export function TreeCanvas({ treeData, onTreeDataChange, onUndo, canUndo }: Tree
         {(treeData.textBoxes || []).map(renderTextBox)}
       </svg>
 
-      {/* Instructions - Made responsive and touch-friendly */}
-      <div className="absolute bottom-2 left-2 md:bottom-4 md:left-4 bg-card/90 p-2 md:p-3 rounded-lg border text-xs md:text-sm text-muted-foreground max-w-[calc(100vw-1rem)] md:max-w-none">
+      <div className="absolute bottom-2 left-2 md:bottom-4 md:left-4 bg-card/90 p-2 md:p-3 rounded-lg border text-xs md:text-sm text-muted-foreground max-w-[calc(100vw-1rem)] md:max-w-none direction-rtl no-print">
         <p className="hidden md:block">
-          {"Click to select • Double-click name to edit • Drag to move • Shift+Drag to pan"}
+          {"انقر للاختيار • نقرة مزدوجة على الاسم للتعديل • اسحب للتحريك • اضغط (شفت) + اسحب لتحريك الصفحة"}
         </p>
-        <p className="md:hidden">{"Long-press to select • Pinch to zoom • Drag to move or pan"}</p>
+        <p className="md:hidden">{"ضغطة طويلة للاختيار • اسحب لتحريك الصفحة او المجسمات"}</p>
       </div>
     </div>
   )
